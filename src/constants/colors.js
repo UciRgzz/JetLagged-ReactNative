@@ -1,34 +1,33 @@
 export const COLORS = {
-  // Backgrounds
-  background: '#FFFEF7',
+  // === FONDOS ===
+  background: '#FFF9F3',
   cardBackground: '#FFFFFF',
-  
-  // Primary colors (yellows/oranges from the UI)
-  primary: '#FFB84D',
-  primaryLight: '#FFD699',
-  primaryDark: '#FF9933',
-  
-  // Sleep chart colors
-  sleepBar: '#FFE5B3',
+
+  // === COLORES PRINCIPALES ===
+  primary: '#F8C670',
+  primaryLight: '#FFE5B4',
+  primaryDark: '#E6A840',
+
+  // === GRÁFICO DE SUEÑO ===
+  sleepBar: '#FFE6B5',
   sleepDot: '#FFB84D',
-  
-  // Text colors
-  textPrimary: '#1A1A1A',
-  textSecondary: '#666666',
-  textLight: '#999999',
-  
-  // Chart colors
-  chartLine: '#E5E5E5',
-  
-  // Wellness card colors
+  chartLine: '#E8E0D1',
+
+  // === TEXTO (negro puro ahora) ===
+  textPrimary: '#000000',
+  textSecondary: '#000000',
+  textLight: '#000000',
+
+  // === BORDES ===
+  border: '#FFD699',
+
+  // === WELLNESS COLORS ===
   wellnessBlue: '#B3D9FF',
   wellnessPurple: '#E6CCFF',
+  wellnessGreen: '#2ECC71', // verde más vivo para el borde
   wellnessPink: '#FFD9E6',
-  
-  // Icons
-  iconActive: '#1A1A1A',
+
+  // === ICONOS ===
+  iconActive: '#000000',
   iconInactive: '#CCCCCC',
-  
-  // Borders
-  border: '#E5E5E5',
 };

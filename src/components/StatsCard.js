@@ -1,48 +1,71 @@
 import React, { useEffect, useRef } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Animated,
-} from 'react-native';
+import { View, Text, StyleSheet, Animated } from 'react-native';
 import { COLORS } from '../constants/colors';
 
 export default function StatsCard({ icon, time, label }) {
-  // 💨 Animación de movimiento suave para las burbujas
   const moveAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    // Movimiento más sutil y fluido
     Animated.loop(
       Animated.sequence([
         Animated.timing(moveAnim, {
-          toValue: 8,
-          duration: 3000,
+          toValue: 4,
+          duration: 2500,
           useNativeDriver: true,
         }),
         Animated.timing(moveAnim, {
-          toValue: -8,
-          duration: 3000,
+          toValue: -4,
+          duration: 2500,
           useNativeDriver: true,
         }),
       ])
     ).start();
   }, []);
 
+  // Detectar tipo de tarjeta
+  const isSleepCard = label.toUpperCase().includes('SLEEP');
+  const borderColor = isSleepCard ? COLORS.wellnessGreen : COLORS.wellnessPurple;
+
+  // 🎨 Colores de burbujas pastel suaves
+  const bubbleColor1 = isSleepCard ? '#a2d7b7ff' : '#c5b0e7ff'; // verde claro o lila claro
+  const bubbleColor2 = isSleepCard ? '#9becc5ff' : '#d4bdeaff';
+  const bubbleColor3 = isSleepCard ? '#a3e0baff' : '#ccb1e7ff';
+
   return (
-    <View style={styles.card}>
-      {/* Burbujas animadas de fondo */}
+    <View style={[styles.card, { borderColor }]}>
+      {/* 💨 Burbujas suaves animadas */}
       <Animated.View
         style={[
           styles.bubble,
-          styles.bubble1,
-          { transform: [{ translateY: moveAnim }] },
+          {
+            backgroundColor: bubbleColor1,
+            top: 10,
+            left: 10,
+            transform: [{ translateY: moveAnim }],
+          },
         ]}
       />
       <Animated.View
         style={[
           styles.bubble,
-          styles.bubble2,
-          { transform: [{ translateY: Animated.multiply(moveAnim, -1) }] },
+          {
+            backgroundColor: bubbleColor2,
+            bottom: 12,
+            right: 15,
+            transform: [{ translateY: Animated.multiply(moveAnim, -1) }],
+          },
+        ]}
+      />
+      <Animated.View
+        style={[
+          styles.bubble,
+          {
+            backgroundColor: bubbleColor3,
+            top: 25,
+            right: 40,
+            transform: [{ translateY: moveAnim }],
+          },
         ]}
       />
 
@@ -62,30 +85,18 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.cardBackground,
     borderRadius: 20,
     borderWidth: 2,
-    borderColor: '#E5D4F5',
     padding: 16,
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: 120,
-    overflow: 'hidden', // 🔥 importante para recortar burbujas dentro del borde
+    overflow: 'hidden',
   },
-  // 🌈 burbujas de fondo animadas
   bubble: {
     position: 'absolute',
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    opacity: 0.25,
-  },
-  bubble1: {
-    backgroundColor: '#EAD9FF', // lila
-    top: 10,
-    left: 5,
-  },
-  bubble2: {
-    backgroundColor: '#D3F8D3', // verde
-    bottom: 0,
-    right: 5,
+    width: 80,
+    height: 80,
+    borderRadius: 60,
+    opacity: 0.2, // más tenue
   },
   iconContainer: {
     width: 48,
@@ -103,16 +114,15 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 10,
     fontWeight: '600',
-    color: COLORS.textLight,
+    color: '#000',
     textAlign: 'center',
-    letterSpacing: 0.5,
     marginBottom: 4,
     zIndex: 2,
   },
   time: {
     fontSize: 18,
     fontWeight: '700',
-    color: COLORS.textPrimary,
+    color: '#000',
     zIndex: 2,
   },
 });

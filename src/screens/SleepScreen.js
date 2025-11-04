@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   useWindowDimensions,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient'; // ✅ Importa el gradiente
+import { LinearGradient } from 'expo-linear-gradient';
 import { COLORS } from '../constants/colors';
 import Header from '../components/Header';
 import DrawerMenu from '../components/DrawerMenu';
@@ -24,22 +23,21 @@ export default function SleepScreen() {
 
   return (
     <View style={styles.container}>
-      {/* 🌅 Fondo degradado superior con curva */}
+      {/* 🌅 Fondo degradado superior */}
       <LinearGradient
-        colors={['#F9C76E', '#FFF9F0']}
+        colors={['#F8C670', '#FFF9F3']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
         style={styles.headerGradient}
       />
 
       {/* Menú lateral */}
-      <DrawerMenu
-        visible={drawerVisible}
-        onClose={() => setDrawerVisible(false)}
-      />
+      <DrawerMenu visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
 
       {/* Encabezado */}
       <Header onMenuPress={() => setDrawerVisible(true)} />
 
-      {/* Contenido scrollable */}
+      {/* Contenido principal */}
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={[
@@ -53,31 +51,21 @@ export default function SleepScreen() {
         ]}
         showsVerticalScrollIndicator={false}
       >
-        {/* Sleep Section */}
+        {/* === SECCIÓN SLEEP === */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Sleep</Text>
+          <SleepChart data={sleepData} />
 
-          {/* Gráfico de sueño */}
-          <View style={styles.chartContainer}>
-            <SleepChart data={sleepData} />
-          </View>
+          {/* 🔽 Aumentamos el espacio debajo del gráfico */}
+          <View style={{ height: 25 }} />
 
-          {/* Stats Cards */}
+          {/* Tarjetas estadísticas */}
           <View style={styles.statsContainer}>
-            <StatsCard
-              icon="⏰"
-              time="8h42min"
-              label="AVG TIME IN BED"
-            />
-            <StatsCard
-              icon="🚗"
-              time="7h42min"
-              label="AVG TIME SLEEP"
-            />
+            <StatsCard icon="⏰" time="8h42min" label="AVG TIME IN BED" />
+            <StatsCard icon="🚗" time="7h42min" label="AVG TIME SLEEP" />
           </View>
         </View>
 
-        {/* Wellness Section */}
+        {/* === SECCIÓN WELLNESS === */}
         <WellnessSection />
       </ScrollView>
     </View>
@@ -97,7 +85,7 @@ const styles = StyleSheet.create({
     height: 180,
     borderBottomLeftRadius: 90,
     borderBottomRightRadius: 90,
-    zIndex: -1, // 🔥 esto hace que quede detrás del contenido
+    zIndex: -1,
   },
   scrollView: {
     flex: 1,
@@ -107,21 +95,6 @@ const styles = StyleSheet.create({
     paddingTop: 16,
   },
   section: {
-    marginBottom: 16,
-  },
-  sectionTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: COLORS.textPrimary,
-    marginBottom: 16,
-    textAlign: 'center',
-  },
-  chartContainer: {
-    backgroundColor: COLORS.cardBackground,
-    borderRadius: 20,
-    borderWidth: 2,
-    borderColor: '#FFD699',
-    padding: 16,
     marginBottom: 16,
   },
   statsContainer: {

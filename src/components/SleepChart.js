@@ -1,19 +1,13 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  useWindowDimensions,
-} from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient'; // 🌈 para el fondo suave del tab activo
+import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { COLORS } from '../constants/colors';
 
-export default function SleepChart({ data }) {
+export default function SleepChart() {
   const { width: screenWidth } = useWindowDimensions();
-
   const containerWidth = Math.min(screenWidth - 80, 1000);
-  const CHART_HEIGHT = 280;
-  const ROW_HEIGHT = 35;
+  const CHART_HEIGHT = 260;
+  const ROW_HEIGHT = 34;
 
   const getXPosition = (hour) => {
     let normalizedHour = hour;
@@ -24,56 +18,52 @@ export default function SleepChart({ data }) {
     return ((normalizedHour - minHour) / (maxHour - minHour)) * chartWidth;
   };
 
-  const renderTimeLabels = () => {
+  // Datos de sueño exactos + emojis personalizados
+  const sleepData = [
+    { day: 'Tue', sleepStart: 21, sleepEnd: 29, emoji: '😀' },
+    { day: 'Wed', sleepStart: 22.5, sleepEnd: 30.5, emoji: '😴' },
+    { day: 'Thu', sleepStart: 22, sleepEnd: 29.5, emoji: '😏' },
+    { day: 'Fri', sleepStart: 20.5, sleepEnd: 28, emoji: '😀' },
+    { day: 'Sat', sleepStart: 23, sleepEnd: 31, emoji: '😣' },
+    { day: 'Sun', sleepStart: 21, sleepEnd: 29, emoji: '😀' },
+    { day: 'Mon', sleepStart: 22, sleepEnd: 30, emoji: '😴' },
+  ];
+
+  const renderTopBand = () => {
     const labels = ['20', '21', '22', '23', '0', '1', '2'];
-    return labels.map((label) => {
-      const hour = parseInt(label);
-      const displayHour = hour < 12 ? hour + 24 : hour;
-      const xPos = getXPosition(displayHour);
-      return (
-        <View key={label} style={[styles.timeLabel, { left: xPos + 50 }]}>
-          <Text style={styles.timeLabelText}>{label}</Text>
-        </View>
-      );
-    });
+    return (
+      <View style={styles.topBand}>
+        {labels.map((label) => (
+          <Text key={label} style={styles.topBandText}>
+            {label}
+          </Text>
+        ))}
+      </View>
+    );
   };
 
   const renderGridLines = () => {
-    const lines = [20, 21, 22, 23, 24, 25, 26];
+    const lines = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32];
     return lines.map((hour) => {
       const xPos = getXPosition(hour);
-      return (
-        <View
-          key={hour}
-          style={[styles.gridLine, { left: xPos + 50 }]}
-        />
-      );
+      return <View key={hour} style={[styles.gridLine, { left: xPos + 50 }]} />;
     });
   };
 
   const renderSleepBars = () => {
-    return data.map((item, index) => {
-      const startX = getXPosition(
-        item.sleepStart < 12 ? item.sleepStart + 24 : item.sleepStart
-      );
-      const endX = getXPosition(
-        item.sleepEnd < 12 ? item.sleepEnd + 24 : item.sleepEnd
-      );
+    return sleepData.map((item, index) => {
+      const startX = getXPosition(item.sleepStart);
+      const endX = getXPosition(item.sleepEnd);
       const barWidth = endX - startX;
-      const yPos = index * ROW_HEIGHT + 30;
+      const yPos = index * ROW_HEIGHT + 38;
 
       return (
         <View key={item.day} style={[styles.barRow, { top: yPos }]}>
           <Text style={styles.dayLabel}>{item.day}</Text>
           <View
-            style={[
-              styles.sleepBar,
-              { left: startX + 50, width: barWidth },
-            ]}
+            style={[styles.sleepBar, { left: startX + 50, width: barWidth }]}
           >
-            <View style={styles.sleepDot} />
-            <Text style={styles.sleepEmoji}>😴</Text>
-            <View style={[styles.sleepDot, styles.sleepDotEnd]} />
+            <Text style={styles.sleepEmoji}>{item.emoji}</Text>
           </View>
         </View>
       );
@@ -82,75 +72,94 @@ export default function SleepChart({ data }) {
 
   return (
     <View style={styles.container}>
-      {/* Tabs */}
-      <View style={styles.tabsContainer}>
-        <Text style={styles.tab}>Day</Text>
-        <LinearGradient
-          colors={[COLORS.primary, COLORS.secondary]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.tabGradient}
-        >
-          <Text style={styles.tabActive}>Week</Text>
-        </LinearGradient>
-        <Text style={styles.tab}>Month</Text>
-        <Text style={styles.tab}>6M</Text>
-      </View>
+      {/* 🔽 margen superior aumentado */}
+      <View style={[styles.chartBox, { marginTop: 35 }]}>
+        <Text style={[styles.title, { marginBottom: 12 }]}>Sleep</Text>
 
-      {/* Time labels */}
-      <View style={styles.timeLabelsContainer}>{renderTimeLabels()}</View>
+        {/* Tabs */}
+        <View style={styles.tabsContainer}>
+          <Text style={styles.tab}>Day</Text>
+          <View style={styles.tabOutlined}>
+            <Text style={styles.tabActive}>Week</Text>
+          </View>
+          <Text style={styles.tab}>Month</Text>
+          <Text style={styles.tab}>6M</Text>
+        </View>
 
-      {/* Chart area */}
-      <View style={[styles.chartArea, { height: CHART_HEIGHT }]}>
-        {renderGridLines()}
-        {renderSleepBars()}
+        {/* Franja amarilla */}
+        {renderTopBand()}
+
+        {/* Área del gráfico */}
+        <View style={[styles.chartArea, { height: CHART_HEIGHT }]}>
+          {renderGridLines()}
+          {renderSleepBars()}
+        </View>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    width: '100%',
+  container: { width: '100%' },
+
+  chartBox: {
+    backgroundColor: COLORS.cardBackground,
+    borderWidth: 2,
+    borderColor: COLORS.border,
+    borderRadius: 20,
+    paddingVertical: 16,
+    paddingHorizontal: 12,
   },
+
+  title: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#000',
+    textAlign: 'center',
+  },
+
   tabsContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: 20,
-    marginBottom: 20,
+    gap: 12,
+    marginBottom: 10,
   },
   tab: {
-    fontSize: 14,
+    fontSize: 13,
     color: COLORS.textLight,
     fontWeight: '500',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
   },
-  tabGradient: {
+  tabOutlined: {
     borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    borderWidth: 2,
+    borderColor: COLORS.primary,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
   },
   tabActive: {
-    fontSize: 14,
-    color: COLORS.white,
+    fontSize: 13,
+    color: '#000',
     fontWeight: '700',
     textAlign: 'center',
   },
-  timeLabelsContainer: {
-    height: 20,
-    position: 'relative',
+
+  topBand: {
+    backgroundColor: COLORS.sleepBar,
+    borderRadius: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    paddingVertical: 4,
     marginBottom: 10,
+    marginHorizontal: 40,
   },
-  timeLabel: {
-    position: 'absolute',
-    top: 0,
+  topBandText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#000',
   },
-  timeLabelText: {
-    fontSize: 11,
-    color: COLORS.textLight,
-    textAlign: 'center',
-  },
+
   chartArea: {
     position: 'relative',
     width: '100%',
@@ -173,38 +182,20 @@ const styles = StyleSheet.create({
   dayLabel: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: '#000',
     width: 40,
     textAlign: 'left',
   },
   sleepBar: {
     position: 'absolute',
-    height: 28,
+    height: 26,
     backgroundColor: COLORS.sleepBar,
     borderRadius: 20,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 3,
-  },
-  sleepDot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    backgroundColor: COLORS.primary,
-  },
-  sleepDotEnd: {
-    marginLeft: 'auto',
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+    paddingLeft: 6,
   },
   sleepEmoji: {
     fontSize: 16,
-    position: 'absolute',
-    left: '50%',
-    marginLeft: -8,
   },
 });
